@@ -1,16 +1,21 @@
 package com.portfolio.Entities;
 
-public class Account {
-    int id;
-    int userId;
-    double balance;
-    String accountType;
+import java.math.BigDecimal;
 
-    public Account(int id, int userId, double balance, String accountType) {
+public class Account {
+    private int id;
+    private int userId;
+    private BigDecimal balance;
+    private String accountType;
+
+    public Account(int id, int userId, BigDecimal balance , String accountType) {
         this.id = id;
         this.userId = userId;
         this.balance = balance;
         this.accountType = accountType;
+    }
+    public Account(int userId , String accountType) {
+        this(0 ,userId, BigDecimal.ZERO ,accountType );
     }
     
 }

@@ -16,4 +16,4 @@
 
 #-NEXT
 
-##--Add balance to user so we can start Implementing Bank Operations 
+##--Add balance to USER-class so we can start Implementing Bank Operations [COMPLETE]

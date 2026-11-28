@@ -1,6 +1,6 @@
 package com.portfolio;
-
 import java.util.*;
+import java.math.*;
 
 public class API {
     private final Scanner scn = new Scanner(System.in);
@@ -13,7 +13,7 @@ public class API {
             //------------------------Main Menu
             System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n" + "  Welcome to BanCLI, Choose your action:");
             System.out.println("  [L] - Login [R] - Register [Q] - Quit");
-            System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n");
+            System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o");
             System.out.print(">>");
             String userIn = scn.nextLine();
             System.out.println(userIn);
@@ -35,14 +35,32 @@ public class API {
                     //------------------------Bank Operations
                     while(true){
                         System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n" + "           Choose your action:");
-                        System.out.println("\t[D]-Deposit \t[W]-Withdraw\n\t[B]-Balance\t[T]-Transfer\n\t\t[Q]-Quit");
-                        System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n");
+                        System.out.println("[A]-Accounts \t[D]-Deposit \t[W]-Withdraw\n\t[B]-Balance\t[T]-Transfer\n\t\t[Q]-Quit");
+                        System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o");
+                        System.out.print(">>");
                         String bankInput = scn.nextLine();
+                        
+                        //-------------------------Accounts Menu
+                        if(bankInput.equalsIgnoreCase("a")||bankInput.equalsIgnoreCase("account")){
+                            // while(true){
+                            //     System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n" + "           Choose your action:");
+                            //     System.out.println("[C]-Create Account \t[D]-Delete Account\n\t\t[Q]-Quit");
+                            //     System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n");
+                            //     String accInput = scn.nextLine();
+
+                            //     if(accInput.equalsIgnoreCase("c")||accInput.equalsIgnoreCase("create")){
+                                    
+                            //     }
+                            // }
+                            System.out.println("WIP\n");
+                        }
                         //------------------------Deposit
                         if(bankInput.equalsIgnoreCase("d")||bankInput.equalsIgnoreCase("deposit")){
-                            System.out.print("Amount to deposit: ");
-                            double amount = Double.parseDouble(scn.nextLine());
+                            System.out.println("Amount to deposit: ");
+
+                            BigDecimal amount = new BigDecimal(scn.nextLine());
                             //Business.deposit(username, amount);
+                            System.out.println("Amount deposited:" + amount + "\n" + amount.getClass());
                         }
 
                         if(bankInput.equalsIgnoreCase("q")||bankInput.equalsIgnoreCase("quit")||bankInput.equalsIgnoreCase("exit")){
@@ -80,7 +98,7 @@ public class API {
                 //System.out.println(Business.registeredUsers);
             }
             else{
-                System.out.println("\n" + "Invalid input");
+                System.out.println("System: Invalid input\n");
             }
         }
     }
