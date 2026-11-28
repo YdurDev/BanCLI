@@ -1,5 +1,6 @@
 package com.portfolio.Database;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -71,6 +72,21 @@ public class UserRepository {
         }
         return true;
     }
+
+    //-----------------------Deposit
+
+    public static boolean executeDeposit(String username, BigDecimal amount) {
+    String sql = "UPDATE users SET balance = balance + ? WHERE username = ?";
+
+    try (Connection conn = ConnectionFactory.getAutoCommitConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setBigDecimal(1, amount);
+        stmt.setString(2, username);
+        return stmt.executeUpdate() == 1;   // 1 row changed = success, 0 = no such user
+    } catch (SQLException e) {
+        throw new RuntimeException("Error depositing funds", e);
+    }
+}
 
 
 }

@@ -1,6 +1,7 @@
 package com.portfolio;
 import java.util.HashMap;
 import java.util.Map;
+import java.math.*;
 import com.portfolio.Database.UserRepository;
 import com.portfolio.Entities.User;
 
@@ -40,6 +41,26 @@ public class Business {
         }
         System.out.println("Business Layer:Invalid username or password.");
         return false;
+    }
+
+    //------------------------Deposit
+    public static Boolean deposit(String username, BigDecimal amount){
+        if(Business.verifyDeposit(amount)){
+            UserRepository.executeDeposit(username,amount);
+            return true;
+        }
+
+        return false;
+        
+    }
+    
+    private static Boolean verifyDeposit(BigDecimal amount){
+        if(amount.compareTo(BigDecimal.ZERO) <= 0  ){
+            return false;
+
+        }
+        return true;
+        
     }
     
 }

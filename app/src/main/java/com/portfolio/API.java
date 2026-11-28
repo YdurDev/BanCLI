@@ -4,6 +4,8 @@ import java.math.*;
 
 public class API {
     private final Scanner scn = new Scanner(System.in);
+    public static String username;
+    public static String password;
 
     public API(){}
 
@@ -26,9 +28,9 @@ public class API {
             //------------------------Login
             else if(userIn.equalsIgnoreCase("l")||userIn.equalsIgnoreCase("login")){
                 System.out.print("Username: ");
-                String username = scn.nextLine();
+                username = scn.nextLine();
                 System.out.print("Password: ");
-                String password = scn.nextLine();
+                password = scn.nextLine();
 
                 if(Business.loginUser(username, password)){
                     System.out.println("Login successful.\n");
@@ -56,11 +58,16 @@ public class API {
                         }
                         //------------------------Deposit
                         if(bankInput.equalsIgnoreCase("d")||bankInput.equalsIgnoreCase("deposit")){
-                            System.out.println("Amount to deposit: ");
+                            System.out.print("Amount to deposit: \n");
 
                             BigDecimal amount = new BigDecimal(scn.nextLine());
-                            //Business.deposit(username, amount);
-                            System.out.println("Amount deposited:" + amount + "\n" + amount.getClass());
+                            if(Business.deposit(username,amount)){
+                                System.out.println("Amount deposited:" + amount);
+                            }else{
+                                System.out.println("Failed to deposit:" + amount);
+                            }
+                            
+                            
                         }
 
                         if(bankInput.equalsIgnoreCase("q")||bankInput.equalsIgnoreCase("quit")||bankInput.equalsIgnoreCase("exit")){

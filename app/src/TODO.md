@@ -17,3 +17,8 @@
 #-NEXT
 
 ##--Add balance to USER-class so we can start Implementing Bank Operations [COMPLETE]
+
+##- Implement Back Operations
+    ###- Deposit
+    ###- Withdraw
+    ###- Transfer
