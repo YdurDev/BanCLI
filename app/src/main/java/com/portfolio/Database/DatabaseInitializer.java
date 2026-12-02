@@ -3,12 +3,14 @@ package com.portfolio.Database;
 import java.sql.*;
 
 public class DatabaseInitializer {
+    //-------------------------User Table
 
     public void createUserTable(){
         String sql = "CREATE TABLE IF NOT EXISTS users (" +
-        "username VARCHAR(255) PRIMARY KEY, " +
-        "password VARCHAR(255) NOT NULL "  +
-        ");";
+            "username VARCHAR(255) PRIMARY KEY, " +
+            "password VARCHAR(255) NOT NULL, " +
+            "balance DECIMAL(19, 2) NOT NULL DEFAULT 0.00" +
+            ");";
 
         try (Connection conn = ConnectionFactory.getAutoCommitConnection();
              Statement stmt = conn.createStatement()) {
@@ -19,6 +21,8 @@ public class DatabaseInitializer {
         }
     }
 
+    
+    //------------------------------Accounts Table
     public void createAccountTable() {
         String sql = "CREATE TABLE IF NOT EXISTS accounts (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -38,6 +42,8 @@ public class DatabaseInitializer {
         }
     }
 
+
+     //------------------------------Default Admin Account
     public void createAdminUser() {
     String sql = "INSERT OR IGNORE INTO users (username, password) VALUES ('admin', 'admin')";
 
