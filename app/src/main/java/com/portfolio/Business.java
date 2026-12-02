@@ -29,13 +29,14 @@ public class Business {
     }
 
     //------------------------Login
-    public static Boolean loginUser(String username, String password) {
-        //-----------Call verifyLogin in same-layer to verify login
-        return verifyLogin(username, password);
+    public static User loginUser(String username) {
+        //-----Create user to return to API layer for currUser
+        User returnUser = UserRepository.getUser(username);
+        return returnUser;
     }
 
     //-------------------------Check if the account exists & Password matches username
-    private static Boolean verifyLogin(String username, String password) {
+    public static boolean verifyLogin(String username, String password) {
         if(UserRepository.checkCredentials(username, password)){
             return true;
         }
@@ -47,6 +48,7 @@ public class Business {
     public static Boolean deposit(String username, BigDecimal amount){
         if(Business.verifyDeposit(amount)){
             UserRepository.executeDeposit(username,amount);
+            System.out.println("Executed deposit");
             return true;
         }
 
@@ -56,6 +58,26 @@ public class Business {
     
     private static Boolean verifyDeposit(BigDecimal amount){
         if(amount.compareTo(BigDecimal.ZERO) <= 0  ){
+            return false;
+        }
+        return true;
+    }
+
+    //------------------------Withdraw
+    public static Boolean withdraw(String username, BigDecimal amount){
+        if(Business.verifyWithdraw(amount)){
+            UserRepository.executeWithdraw(username,amount);
+            System.out.println("Succesfully executed withdraw");
+            return true;
+        }
+        System.out.println("failed to execute withdraw");
+        return false;
+        
+    }
+    
+    private static Boolean verifyWithdraw(BigDecimal amount){
+        if(amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(API.currUser.getBalance()) > 0){
+            System.out.println("wthdraw amount more than balance or lessthan or equal t zero");
             return false;
 
         }

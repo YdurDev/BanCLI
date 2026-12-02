@@ -1,11 +1,11 @@
 package com.portfolio;
 import java.util.*;
 import java.math.*;
+import com.portfolio.Entities.*;
 
 public class API {
     private final Scanner scn = new Scanner(System.in);
-    public static String username;
-    public static String password;
+    public static User currUser;
 
     public API(){}
 
@@ -28,11 +28,12 @@ public class API {
             //------------------------Login
             else if(userIn.equalsIgnoreCase("l")||userIn.equalsIgnoreCase("login")){
                 System.out.print("Username: ");
-                username = scn.nextLine();
+                String usernameInput = scn.nextLine();
                 System.out.print("Password: ");
-                password = scn.nextLine();
+                String passwordInput = scn.nextLine();
 
-                if(Business.loginUser(username, password)){
+                if(Business.verifyLogin(usernameInput, passwordInput)){
+                    currUser = Business.loginUser(usernameInput);
                     System.out.println("Login successful.\n");
                     //------------------------Bank Operations
                     while(true){
@@ -58,17 +59,29 @@ public class API {
                         }
                         //------------------------Deposit
                         if(bankInput.equalsIgnoreCase("d")||bankInput.equalsIgnoreCase("deposit")){
-                            System.out.print("Amount to deposit: \n");
+                            System.out.print("Amount to deposit: ");
 
                             BigDecimal amount = new BigDecimal(scn.nextLine());
-                            if(Business.deposit(username,amount)){
+                            if(Business.deposit(currUser.getUsername(),amount)){
                                 System.out.println("Amount deposited:" + amount);
                             }else{
                                 System.out.println("Failed to deposit:" + amount);
                             }
-                            
-                            
                         }
+
+
+                        //------------------------Withdraw
+                        if(bankInput.equalsIgnoreCase("w")||bankInput.equalsIgnoreCase("withdraw")){
+                            System.out.print("Amount to withdraw: ");
+
+                            BigDecimal amount = new BigDecimal(scn.nextLine());
+                            if(Business.withdraw(currUser.getUsername(),amount)){
+                                System.out.println("Amount withdrawn:" + amount);
+                            }else{
+                                System.out.println("Failed to withdraw:" + amount);
+                            }
+                        }
+
 
                         if(bankInput.equalsIgnoreCase("q")||bankInput.equalsIgnoreCase("quit")||bankInput.equalsIgnoreCase("exit")){
                             System.out.println("Exiting...\n\n");

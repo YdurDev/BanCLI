@@ -7,9 +7,11 @@
 
 ##--Use Generated values to create auto-incrementing IDs in the DB instead of using the unique username.
 
-##--Going to opt for querying the DB everytime to verify user-credentials, later-on will change to keep a registeredUser's list in-memory (probably business layer) to cache data and reduce DB operations 
+##--Going to opt for querying the DB every time to verify user-credentials, later-on will change to keep a registeredUser's list in-memory (probably business layer) to cache data and reduce DB operations 
 
 ##-- Maybe add an entity that holds both username and password to later pull-from for verifying credentials
+
+##- Overhaul the application to remove API fields username and password, and possibly replace with additional SQL queries to facilitate that specific data's retrieval
 
 
 #----------------------------------------------------------
@@ -19,6 +21,7 @@
 ##--Add balance to USER-class so we can start Implementing Bank Operations [COMPLETE]
 
 ##- Implement Back Operations
-    ###- Deposit
-    ###- Withdraw
+    ###- Deposit [Complete]
+    ###- Withdraw 
+    ####- 
     ###- Transfer

@@ -47,6 +47,7 @@ public class UserRepository {
     }
 
     //-------------------------Check credentials
+    //-----Takes a username and password and returns a boolean on if they attribute to a user.
     public static boolean checkCredentials(String username, String password){
         //-------Setup query-string
         String sql = "SELECT username, password FROM users WHERE username = (?)";
@@ -65,28 +66,61 @@ public class UserRepository {
             if(!password.equals(foundPassword)){
                 return false;
             }
-
-
         } catch (Exception e) {
             e.printStackTrace();
         }
         return true;
     }
 
+    //-------------------------Get Current User
+    //-----Takes a username and returns a User.
+    public static User getUser(String username){
+        //-------Setup query-string
+        String sql = "SELECT username, password, balance FROM users WHERE username = (?)";
+        //Setup Connection and prepared statement  in try-with-resources since both could throw SQLException
+        try(Connection conn = ConnectionFactory.getAutoCommitConnection();
+            //-------Plug SQL into prepared statement
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+                //-----------Set parameters  for the prepared statement as per usual
+            stmt.setString(1, username);
+            //-------Grab the executed query inside a ResultSet and extract the username and password from it
+            ResultSet rs = stmt.executeQuery();
+            User returnUser = new User(rs.getString(1), rs.getString(2), rs.getBigDecimal(3));
+            return returnUser;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new User();
+    }
+
     //-----------------------Deposit
 
-    public static boolean executeDeposit(String username, BigDecimal amount) {
-    String sql = "UPDATE users SET balance = balance + ? WHERE username = ?";
+    public static void executeDeposit(String username, BigDecimal amount) {
+        String sql = "UPDATE users SET balance = balance + (?) WHERE username = (?)";
 
-    try (Connection conn = ConnectionFactory.getAutoCommitConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
-        stmt.setBigDecimal(1, amount);
-        stmt.setString(2, username);
-        return stmt.executeUpdate() == 1;   // 1 row changed = success, 0 = no such user
-    } catch (SQLException e) {
-        throw new RuntimeException("Error depositing funds", e);
+        try (Connection conn = ConnectionFactory.getAutoCommitConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setBigDecimal(1, amount);
+            stmt.setString(2, username);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error depositing funds", e);
+        }
     }
-}
 
+    //-------------------------Withdraw
+
+    public static void executeWithdraw(String username, BigDecimal amount){
+        String sql = "UPDATE users SET balance = balance - (?) WHERE username = (?)";
+
+        try (Connection conn = ConnectionFactory.getAutoCommitConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setBigDecimal(1, amount);
+            stmt.setString(2, username);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error withdrawing funds", e);
+        }
+    }
 
 }
