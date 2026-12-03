@@ -13,6 +13,8 @@
 
 ##- Overhaul the application to remove API fields username and password, and possibly replace with additional SQL queries to facilitate that specific data's retrieval
 
+##- Add a ag after user's input ">>b[Bank]" to denote what action was taken.
+
 
 #----------------------------------------------------------
 
@@ -20,8 +22,14 @@
 
 ##--Add balance to USER-class so we can start Implementing Bank Operations [COMPLETE]
 
-##- Implement Back Operations
+##- Implement Bank Operations
     ###- Deposit [Complete]
-    ###- Withdraw 
-    ####- 
-    ###- Transfer
+    ###- Withdraw [Complete]
+    ###- Transfer [Complete]
+    ###- Get Balance
+    ###- Multiple Accounts
+        #- Add Accounts Entity
+        #-
+
+
+        I believe log-in needs to return a different type (usr) than the boolean of the verify, thats why they were separated and made independent 

@@ -49,7 +49,7 @@ public class UserRepository {
     //-------------------------Check credentials
     //-----Takes a username and password and returns a boolean on if they attribute to a user.
     public static boolean checkCredentials(String username, String password){
-        //-------Setup query-string
+        //-------Setup query-string to grab username and password to compare 
         String sql = "SELECT username, password FROM users WHERE username = (?)";
         //Setup Connection and prepared statement  in try-with-resources since both could throw SQLException
         try(Connection conn = ConnectionFactory.getAutoCommitConnection();
@@ -64,9 +64,11 @@ public class UserRepository {
             //--------Use the extracted data to do the logic-check
             //---------We already know the username exists since thats what we queried the DB for, [Confirm this later,probably not 100% true]
             if(!password.equals(foundPassword)){
+                System.out.println("Credentials Invalid");
                 return false;
             }
         } catch (Exception e) {
+            System.out.println("Failed to check Credentials");
             e.printStackTrace();
         }
         return true;
