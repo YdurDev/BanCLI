@@ -123,4 +123,43 @@ public class UserRepository {
         }
     }
 
+    //------------------------Transfer
+
+    public static void executeTransfer(String fromAccount, String toAccount,BigDecimal amount){
+        //--First we set up the sql string statements as literals 
+        String sqlTo = "UPDATE users SET balance = balance + (?) WHERE username = (?)";
+        String sqlFrom = "UPDATE users SET balance = balance - (?) WHERE username = (?)";
+
+        //We're going to be using two separate, sql statement built off a connection each, so they will be contained in their own try blocks 
+        //  since we are now doing two operations and each could fail respectively
+        try(
+            Connection conn = ConnectionFactory.getManualConnection()){
+
+                try(PreparedStatement stmt1 = conn.prepareStatement(sqlTo)) {
+                    stmt1.setBigDecimal(1, amount);
+                    stmt1.setString(2, toAccount);
+                    stmt1.executeUpdate();
+                } catch (Exception e) {
+                    //If this operation fails, rollback
+                    conn.rollback();
+                    throw new SQLException("Withdrawing the money failed at the DB level");
+                }
+
+                try(PreparedStatement stmt2 = conn.prepareStatement(sqlFrom)) {
+                    stmt2.setBigDecimal(1, amount);
+                    stmt2.setString(2, fromAccount);
+                    stmt2.executeUpdate();
+                } catch (Exception e) {
+                    //If this operation fails, rollback
+                    conn.rollback();
+                    throw new SQLException("Sending money failed at the DB level.");
+                }
+                //If these operations succeed, commit the changes to the DB.
+                conn.commit();
+
+        } catch(Exception e) {
+                e.printStackTrace();
+            }
+    }
+
 }

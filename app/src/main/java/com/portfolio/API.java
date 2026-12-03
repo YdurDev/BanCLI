@@ -82,6 +82,20 @@ public class API {
                             }
                         }
 
+                        //------------------------Transfer
+                        if(bankInput.equalsIgnoreCase("t") || bankInput.equalsIgnoreCase("transfer")){
+                            System.out.print("Amount to transfer:");
+                            BigDecimal amount = new BigDecimal(scn.nextLine());
+                            System.out.print("Account to send to:");
+                            String toAccount = scn.nextLine();
+                            String fromAccount = currUser.getUsername();
+
+                            if(Business.transfer(fromAccount,toAccount,amount)){
+                                System.out.println("Successfully transferred $" + amount + " to " + toAccount);
+                            }
+
+                        }
+
 
                         if(bankInput.equalsIgnoreCase("q")||bankInput.equalsIgnoreCase("quit")||bankInput.equalsIgnoreCase("exit")){
                             System.out.println("Exiting...\n\n");

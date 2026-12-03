@@ -77,12 +77,34 @@ public class Business {
     
     private static Boolean verifyWithdraw(BigDecimal amount){
         if(amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(API.currUser.getBalance()) > 0){
-            System.out.println("wthdraw amount more than balance or lessthan or equal t zero");
+            System.out.println("withdraw amount more than balance or lessthan or equal t zero");
             return false;
 
         }
         return true;
         
+    }
+
+    //------------------------Transfer
+    private static Boolean verifyTransfer(String fromAccount, String toAccount, BigDecimal amount){
+
+        if(amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(API.currUser.getBalance()) > 0){
+            System.out.println("Withdraw amount more than balance or less than or equal t zero");
+            return false;
+        }else {
+            return true;
+        }
+        
+    }
+
+    public static Boolean transfer(String fromAccount, String toAccount, BigDecimal amount){
+        if(Business.verifyTransfer(fromAccount, toAccount, amount)){
+            UserRepository.executeTransfer(fromAccount,toAccount,amount);
+            return true;
+        }
+        else{
+            return false;
+        }
     }
     
 }
