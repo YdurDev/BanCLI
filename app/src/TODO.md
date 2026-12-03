@@ -15,6 +15,8 @@
 
 ##- Add a ag after user's input ">>b[Bank]" to denote what action was taken.
 
+##- Currently the data-flow has the application send to the DB DIRECTLY, should use the User Entity Model to extract and feed to DB query [Complete] 
+
 
 #----------------------------------------------------------
 
@@ -27,9 +29,11 @@
     ###- Withdraw [Complete]
     ###- Transfer [Complete]
     ###- Get Balance
+        #- Right now the in-memory balance is stale when first creating  a user,after deposit and when withdrawing, to fix this i want to add a 
+        helper method to Business layer-downward to keep the balance updated before withdraws, and after updates
     ###- Multiple Accounts
         #- Add Accounts Entity
         #-
 
 
-        I believe log-in needs to return a different type (usr) than the boolean of the verify, thats why they were separated and made independent 
+    

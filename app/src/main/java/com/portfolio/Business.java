@@ -61,9 +61,9 @@ public class Business {
     //=========================================================
     //----------------------Deposit
     //=========================================================
-    public static Boolean deposit(BigDecimal amount){
+    public static Boolean deposit(String username, BigDecimal amount){
         if(Business.verifyDeposit(amount)){
-            UserRepository.executeDeposit(API.currUsername,amount);
+            UserRepository.executeDeposit(username,amount);
             System.out.println("Executed deposit");
             return true;
         }
@@ -83,10 +83,14 @@ public class Business {
     //------------------------Withdraw
     //=========================================================
     public static Boolean withdraw(String username, BigDecimal amount){
+        //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
+        //as the user does not interact with this directly and it mostly works under-the-hood
+        UserRepository.executBalanceUpdate();
+
         if(Business.verifyWithdraw(amount)){
-            UserRepository.executeWithdraw(API.currUsername,amount);
+            UserRepository.executeWithdraw(username,amount);
             API.currUser.getBalance();
-            System.out.println("Succesfully executed withdraw");
+            System.out.println("Successfully executed withdraw");
             return true;
         }
         System.out.println("failed to execute withdraw");
@@ -95,6 +99,7 @@ public class Business {
     }
     
     private static Boolean verifyWithdraw(BigDecimal amount){
+
         if(amount.compareTo(API.currUser.getBalance()) > 0 || amount.compareTo(BigDecimal.ZERO) < 0 ){
             System.out.println("[SYSTEM] Withdraw amount was more than balance or 'less-than/equal-to' zero");
             return false;

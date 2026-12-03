@@ -6,9 +6,6 @@ import com.portfolio.Entities.*;
 public class API {
     private final Scanner scn = new Scanner(System.in);
     public static User currUser;
-    public static String currUsername = API.currUser.getUsername();
-    public static String currPassword = API.currUser.getPassword();
-    public static BigDecimal currBalance =  API.currUser.getBalance();
 
     public API(){}
 
@@ -71,7 +68,7 @@ public class API {
                             System.out.print("Amount to deposit: ");
 
                             BigDecimal amount = new BigDecimal(scn.nextLine());
-                            if(Business.deposit(amount)){
+                            if(Business.deposit(currUser.getUsername(),amount)){
                                 System.out.println("Amount deposited:" + amount);
                             }else{
                                 System.out.println("Failed to deposit:" + amount);
