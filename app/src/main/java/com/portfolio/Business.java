@@ -30,7 +30,7 @@ public class Business {
             return true;
     }
     //=========================================================
-    //------------------------Login-Branch
+    //---------------------------------------------Login-Branch
     //=========================================================
 
     //This should verify-creds then return a boolean to API and use helpr function to load user 
@@ -59,11 +59,11 @@ public class Business {
     }
 
     //=========================================================
-    //--------------------------------------------------Deposit
+    //----------------------Deposit
     //=========================================================
-    public static Boolean deposit(String username, BigDecimal amount){
+    public static Boolean deposit(BigDecimal amount){
         if(Business.verifyDeposit(amount)){
-            UserRepository.executeDeposit(username,amount);
+            UserRepository.executeDeposit(API.currUsername,amount);
             System.out.println("Executed deposit");
             return true;
         }
@@ -80,11 +80,12 @@ public class Business {
     }
 
     //=========================================================
-    //-------------------------------------------------Withdraw
+    //------------------------Withdraw
     //=========================================================
     public static Boolean withdraw(String username, BigDecimal amount){
         if(Business.verifyWithdraw(amount)){
-            UserRepository.executeWithdraw(username,amount);
+            UserRepository.executeWithdraw(API.currUsername,amount);
+            API.currUser.getBalance();
             System.out.println("Succesfully executed withdraw");
             return true;
         }
@@ -94,17 +95,15 @@ public class Business {
     }
     
     private static Boolean verifyWithdraw(BigDecimal amount){
-        if(amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(API.currUser.getBalance()) > 0){
-            System.out.println("withdraw amount more than balance or lessthan or equal t zero");
+        if(amount.compareTo(API.currUser.getBalance()) > 0 || amount.compareTo(BigDecimal.ZERO) < 0 ){
+            System.out.println("[SYSTEM] Withdraw amount was more than balance or 'less-than/equal-to' zero");
             return false;
-
         }
         return true;
-        
     }
 
     //=========================================================
-    //-------------------------------------------------Transfer
+    //-------------------------Transfer
     //=========================================================
 
     private static Boolean verifyTransfer(String fromAccount, String toAccount, BigDecimal amount){

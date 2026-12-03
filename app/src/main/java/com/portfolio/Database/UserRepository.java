@@ -64,11 +64,9 @@ public class UserRepository {
             //--------Use the extracted data to do the logic-check
             //---------We already know the username exists since thats what we queried the DB for, [Confirm this later,probably not 100% true]
             if(!password.equals(foundPassword)){
-                System.out.println("Credentials Invalid");
                 return false;
             }
         } catch (Exception e) {
-            System.out.println("Failed to check Credentials");
             e.printStackTrace();
         }
         return true;
