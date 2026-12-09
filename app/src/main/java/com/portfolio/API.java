@@ -22,8 +22,15 @@ public class API {
 
             //------------------------Quit
             if(userIn.equalsIgnoreCase("q")||userIn.equalsIgnoreCase("quit")||userIn.equalsIgnoreCase("exit")){
-                System.out.println("Exiting...\n\n");
-                break;
+                
+                try {
+                    System.out.println("Exiting...\n\n");
+                    Thread.sleep(3000);
+                    break;
+                } catch (Exception e) {
+                    throw new RuntimeException("Failed to exit");
+                }
+                
             }
             //------------------------Login
             else if(userIn.equalsIgnoreCase("l")||userIn.equalsIgnoreCase("login")){
@@ -32,8 +39,7 @@ public class API {
                 System.out.print("Password: ");
                 String passwordInput = scn.nextLine();
 
-                if(Business.verifyLogin(usernameInput, passwordInput)){
-                    currUser = Business.loginUser(usernameInput);
+                if(Business.login(usernameInput, passwordInput)){
                     System.out.println("Login successful.\n");
                     //------------------------Bank Operations
                     while(true){
@@ -76,16 +82,41 @@ public class API {
 
                             BigDecimal amount = new BigDecimal(scn.nextLine());
                             if(Business.withdraw(currUser.getUsername(),amount)){
-                                System.out.println("Amount withdrawn:" + amount);
+                                System.out.println("Amount withdrawn:" + amount+ "\n\n");
                             }else{
-                                System.out.println("Failed to withdraw:" + amount);
+                                System.out.println("Failed to withdraw:" + amount+ "\n\n");
                             }
+                        }
+
+                        //------------------------Transfer
+                        if(bankInput.equalsIgnoreCase("t") || bankInput.equalsIgnoreCase("transfer")){
+                            System.out.print("Amount to transfer:");
+                            BigDecimal amount = new BigDecimal(scn.nextLine());
+                            System.out.print("Account to send to:");
+                            String toAccount = scn.nextLine();
+                            String fromAccount = currUser.getUsername();
+
+                            if(Business.transfer(fromAccount,toAccount,amount)){
+                                System.out.println("Successfully transferred $" + amount + " to " + toAccount + "\n\n");
+                            }
+
+                        }
+
+                        //------------------------View-Balance
+                        if(bankInput.equalsIgnoreCase("b") || bankInput.equalsIgnoreCase("balance")){
+                            System.out.println("Your Balance is currently: $" + currUser.getBalance() + "\n\n");
+
                         }
 
 
                         if(bankInput.equalsIgnoreCase("q")||bankInput.equalsIgnoreCase("quit")||bankInput.equalsIgnoreCase("exit")){
-                            System.out.println("Exiting...\n\n");
-                            break;
+                            try {
+                                System.out.println("Exiting...\n\n");
+                                Thread.sleep(3000);
+                                break;
+                            } catch (Exception e) {
+                                throw new RuntimeException("Failed to exit");
+                            }
                         }
                     }
                 } else{
@@ -102,7 +133,7 @@ public class API {
                 String password = scn.nextLine();
 
                 if(Business.registerUser(username, password)){
-                    System.out.println("The new user has been registered  the DB!");
+                    System.out.println("The new user has been registered  the DB!"+ "\n\n");
                 } else{
                     System.out.println("Registration has failed.");
                 }

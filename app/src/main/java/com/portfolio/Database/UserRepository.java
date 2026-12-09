@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import com.portfolio.API;
 import com.portfolio.Business;
 import com.portfolio.Entities.User;
 
@@ -49,7 +50,7 @@ public class UserRepository {
     //-------------------------Check credentials
     //-----Takes a username and password and returns a boolean on if they attribute to a user.
     public static boolean checkCredentials(String username, String password){
-        //-------Setup query-string
+        //-------Setup query-string to grab username and password to compare 
         String sql = "SELECT username, password FROM users WHERE username = (?)";
         //Setup Connection and prepared statement  in try-with-resources since both could throw SQLException
         try(Connection conn = ConnectionFactory.getAutoCommitConnection();
@@ -93,6 +94,25 @@ public class UserRepository {
         return new User();
     }
 
+    //-------------------------Get Current Balance
+    //-----Takes a username and returns a User.
+    public static void executeBalanceUpdate(String username){
+        //-------Setup query-string
+        String sql = "SELECT balance FROM users WHERE username = (?)";
+        //Setup Connection and prepared statement  in try-with-resources since both could throw SQLException
+        try(Connection conn = ConnectionFactory.getAutoCommitConnection();
+            //-------Plug SQL into prepared statement
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+                //-----------Set parameters  for the prepared statement as per usual
+            stmt.setString(1, username);
+            //-------Grab the executed query inside a ResultSet and extract the username and password from it
+            ResultSet rs = stmt.executeQuery();
+            API.currUser.setBalance(rs.getBigDecimal(1));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     //-----------------------Deposit
 
     public static void executeDeposit(String username, BigDecimal amount) {
@@ -121,6 +141,45 @@ public class UserRepository {
         } catch (SQLException e) {
             throw new RuntimeException("Error withdrawing funds", e);
         }
+    }
+
+    //------------------------Transfer
+
+    public static void executeTransfer(String fromAccount, String toAccount,BigDecimal amount){
+        //--First we set up the sql string statements as literals 
+        String sqlTo = "UPDATE users SET balance = balance + (?) WHERE username = (?)";
+        String sqlFrom = "UPDATE users SET balance = balance - (?) WHERE username = (?)";
+
+        //We're going to be using two separate, sql statement built off a connection each, so they will be contained in their own try blocks 
+        //  since we are now doing two operations and each could fail respectively
+        try(
+            Connection conn = ConnectionFactory.getManualConnection()){
+
+                try(PreparedStatement stmt1 = conn.prepareStatement(sqlTo)) {
+                    stmt1.setBigDecimal(1, amount);
+                    stmt1.setString(2, toAccount);
+                    stmt1.executeUpdate();
+                } catch (Exception e) {
+                    //If this operation fails, rollback
+                    conn.rollback();
+                    throw new SQLException("Withdrawing the money failed at the DB level");
+                }
+
+                try(PreparedStatement stmt2 = conn.prepareStatement(sqlFrom)) {
+                    stmt2.setBigDecimal(1, amount);
+                    stmt2.setString(2, fromAccount);
+                    stmt2.executeUpdate();
+                } catch (Exception e) {
+                    //If this operation fails, rollback
+                    conn.rollback();
+                    throw new SQLException("Sending money failed at the DB level.");
+                }
+                //If these operations succeed, commit the changes to the DB.
+                conn.commit();
+
+        } catch(Exception e) {
+                e.printStackTrace();
+            }
     }
 
 }

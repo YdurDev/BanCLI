@@ -6,14 +6,16 @@ import com.portfolio.Database.UserRepository;
 import com.portfolio.Entities.User;
 
 public class Business {
+    //=========================================================
+    //--------------------------------------------Register
+    //=========================================================
 
-    //------------------------Register
         //-------------Call verifyRegistration in same-layer to verify registration
     public static Boolean registerUser(String username, String password) {
         //------If it resolves to true go through with adding user
         if(verifyRegistration(username)){
             UserRepository.addUser(username, password);
-            System.out.println("Business Layer:User registered successfully.\n\n");
+            System.out.println("Business Layer:User registered successfully.");
             return true;
         }
         return false;
@@ -27,16 +29,23 @@ public class Business {
         }
             return true;
     }
+    //=========================================================
+    //---------------------------------------------Login-Branch
+    //=========================================================
 
-    //------------------------Login
-    public static User loginUser(String username) {
+    //This should verify-creds then return a boolean to API and use helpr function to load user 
+    public static Boolean login(String username,String password) {
         //-----Create user to return to API layer for currUser
-        User returnUser = UserRepository.getUser(username);
-        return returnUser;
+        if(verifyLogin(username, password)){
+            loadUser(username);
+        return true;
+        } else {
+            return false;
+        }
     }
 
-    //-------------------------Check if the account exists & Password matches username
-    public static boolean verifyLogin(String username, String password) {
+    //-------------------------This will check if the account exists & password matches username
+    private static boolean verifyLogin(String username, String password) {
         if(UserRepository.checkCredentials(username, password)){
             return true;
         }
@@ -44,11 +53,25 @@ public class Business {
         return false;
     }
 
-    //------------------------Deposit
+    public static User loadUser(String username) {
+        //-----Load user from DB to return to API layer for currUser
+        return API.currUser = UserRepository.getUser(username);
+    }
+
+    //=========================================================
+    //----------------------Deposit
+    //=========================================================
     public static Boolean deposit(String username, BigDecimal amount){
+
+
         if(Business.verifyDeposit(amount)){
             UserRepository.executeDeposit(username,amount);
             System.out.println("Executed deposit");
+
+            //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
+            //as the user does not interact with this directly and it mostly works under-the-hood
+            UserRepository.executeBalanceUpdate(API.currUser.getUsername());
+
             return true;
         }
 
@@ -63,11 +86,19 @@ public class Business {
         return true;
     }
 
+    //=========================================================
     //------------------------Withdraw
+    //=========================================================
     public static Boolean withdraw(String username, BigDecimal amount){
         if(Business.verifyWithdraw(amount)){
             UserRepository.executeWithdraw(username,amount);
-            System.out.println("Succesfully executed withdraw");
+            API.currUser.getBalance();
+            System.out.println("Successfully executed withdraw");
+
+            //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
+            //as the user does not interact with this directly and it mostly works under-the-hood
+            UserRepository.executeBalanceUpdate(API.currUser.getUsername());
+
             return true;
         }
         System.out.println("failed to execute withdraw");
@@ -76,13 +107,42 @@ public class Business {
     }
     
     private static Boolean verifyWithdraw(BigDecimal amount){
-        if(amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(API.currUser.getBalance()) > 0){
-            System.out.println("wthdraw amount more than balance or lessthan or equal t zero");
-            return false;
 
+        if(amount.compareTo(API.currUser.getBalance()) > 0 || amount.compareTo(BigDecimal.ZERO) < 0 ){
+            System.out.println("[SYSTEM] Withdraw amount was more than balance or 'less-than/equal-to' zero");
+            return false;
         }
         return true;
+    }
+
+    //=========================================================
+    //-------------------------Transfer
+    //=========================================================
+
+    private static Boolean verifyTransfer(String fromAccount, String toAccount, BigDecimal amount){
+
+        if(amount.compareTo(BigDecimal.ZERO) <= 0 || amount.compareTo(API.currUser.getBalance()) > 0){
+            System.out.println("Withdraw amount more than balance or less than or equal t zero");
+            return false;
+        }else {
+            return true;
+        }
         
+    }
+
+    public static Boolean transfer(String fromAccount, String toAccount, BigDecimal amount){
+        if(Business.verifyTransfer(fromAccount, toAccount, amount)){
+            UserRepository.executeTransfer(fromAccount,toAccount,amount);
+
+            //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
+            //as the user does not interact with this directly and it mostly works under-the-hood
+            UserRepository.executeBalanceUpdate(API.currUser.getUsername());
+
+            return true;
+        }
+        else{
+            return false;
+        }
     }
     
 }

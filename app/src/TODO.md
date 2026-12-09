@@ -13,6 +13,10 @@
 
 ##- Overhaul the application to remove API fields username and password, and possibly replace with additional SQL queries to facilitate that specific data's retrieval
 
+##- Add a ag after user's input ">>b[Bank]" to denote what action was taken.
+
+##- Currently the data-flow has the application send to the DB DIRECTLY, should use the User Entity Model to extract and feed to DB query [Complete] 
+
 
 #----------------------------------------------------------
 
@@ -20,8 +24,14 @@
 
 ##--Add balance to USER-class so we can start Implementing Bank Operations [COMPLETE]
 
-##- Implement Back Operations
+##- Implement Bank Operations
     ###- Deposit [Complete]
-    ###- Withdraw 
-    ####- 
-    ###- Transfer
+    ###- Withdraw [Complete]
+    ###- Transfer [Complete]
+    ###- Get Balance [Complete]
+    ###- Multiple Accounts
+        #- Add Accounts Entity
+        #-
+
+
+    
