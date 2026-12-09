@@ -51,17 +51,31 @@ public class API {
                         
                         //-------------------------Accounts Menu
                         if(bankInput.equalsIgnoreCase("a")||bankInput.equalsIgnoreCase("account")){
-                            // while(true){
-                            //     System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n" + "           Choose your action:");
-                            //     System.out.println("[C]-Create Account \t[D]-Delete Account\n\t\t[Q]-Quit");
-                            //     System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n");
-                            //     String accInput = scn.nextLine();
+                            while(true){
+                                System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n" + "           Choose your action:");
+                                System.out.println("[V]-View Account(s) \t[C]-Create Account\n[D]-Delete Account\t[Q]-Quit");
+                                System.out.println("o~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~o\n");
+                                String accInput = scn.nextLine();
 
-                            //     if(accInput.equalsIgnoreCase("c")||accInput.equalsIgnoreCase("create")){
+                                if(accInput.equalsIgnoreCase("v")||accInput.equalsIgnoreCase("view")){
                                     
-                            //     }
-                            // }
-                            System.out.println("WIP\n");
+                                }
+
+                                if(accInput.equalsIgnoreCase("c")||accInput.equalsIgnoreCase("create")){
+                                    System.out.print("Account type(Checking/Savings):");
+                                    String accountType = scn.nextLine();
+                                    Business.createAccount(accountType);
+                                    System.out.println("Successfully created an account for " + currUser.getUsername() + "!");
+                                }
+
+                                if(accInput.equalsIgnoreCase("d")||accInput.equalsIgnoreCase("delete")){
+                                    
+                                }
+
+                                if(accInput.equalsIgnoreCase("q")||accInput.equalsIgnoreCase("quit")){
+                                    break;
+                                }
+                            }
                         }
                         //------------------------Deposit
                         if(bankInput.equalsIgnoreCase("d")||bankInput.equalsIgnoreCase("deposit")){

@@ -4,18 +4,49 @@ import java.math.BigDecimal;
 
 public class Account {
     private int id;
-    private int userId;
+    private String username;
     private BigDecimal balance;
     private String accountType;
 
-    public Account(int id, int userId, BigDecimal balance , String accountType) {
+    public Account(int id, String username, BigDecimal balance , String accountType) {
         this.id = id;
-        this.userId = userId;
+        this.username = username;
         this.balance = balance;
         this.accountType = accountType;
     }
-    public Account(int userId , String accountType) {
-        this(0 ,userId, BigDecimal.ZERO ,accountType );
+    public Account(String username , String accountType) {
+        this.username = username;
+        this.accountType = accountType;
     }
+    
+    
+    
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
+    public String getUsername() {
+        return username;
+    }
+    public void setUsername(String username) {
+        this.username = username;
+    }
+    public BigDecimal getBalance() {
+        return balance;
+    }
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
+    public String getAccountType() {
+        return accountType;
+    }
+    public void setAccountType(String accountType) {
+        this.accountType = accountType;
+    }
+
+    
+    
     
 }

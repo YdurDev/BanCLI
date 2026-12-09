@@ -182,4 +182,23 @@ public class UserRepository {
             }
     }
 
+    //------------------------Create Account
+    public static Boolean executeCreateAccount(String accountType){
+        String sql = "INSERT INTO accounts (username,account_type) VALUES (?,?)";
+
+        try (
+            Connection conn = ConnectionFactory.getAutoCommitConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)
+            ) {
+                stmt.setString(1, API.currUser.getUsername());
+                stmt.setString(2,accountType);
+                stmt.execute();
+                return true;
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 }

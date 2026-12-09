@@ -13,7 +13,7 @@
 
 ##- Overhaul the application to remove API fields username and password, and possibly replace with additional SQL queries to facilitate that specific data's retrieval
 
-##- Add a ag after user's input ">>b[Bank]" to denote what action was taken.
+##- Add a tag after user's input ">>b[Bank]" to denote what action was taken.
 
 ##- Currently the data-flow has the application send to the DB DIRECTLY, should use the User Entity Model to extract and feed to DB query [Complete] 
 
