@@ -62,9 +62,16 @@ public class Business {
     //----------------------Deposit
     //=========================================================
     public static Boolean deposit(String username, BigDecimal amount){
+
+
         if(Business.verifyDeposit(amount)){
             UserRepository.executeDeposit(username,amount);
             System.out.println("Executed deposit");
+
+            //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
+            //as the user does not interact with this directly and it mostly works under-the-hood
+            UserRepository.executeBalanceUpdate(API.currUser.getUsername());
+
             return true;
         }
 
@@ -83,14 +90,15 @@ public class Business {
     //------------------------Withdraw
     //=========================================================
     public static Boolean withdraw(String username, BigDecimal amount){
-        //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
-        //as the user does not interact with this directly and it mostly works under-the-hood
-        UserRepository.executBalanceUpdate();
-
         if(Business.verifyWithdraw(amount)){
             UserRepository.executeWithdraw(username,amount);
             API.currUser.getBalance();
             System.out.println("Successfully executed withdraw");
+
+            //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
+            //as the user does not interact with this directly and it mostly works under-the-hood
+            UserRepository.executeBalanceUpdate(API.currUser.getUsername());
+
             return true;
         }
         System.out.println("failed to execute withdraw");
@@ -125,6 +133,11 @@ public class Business {
     public static Boolean transfer(String fromAccount, String toAccount, BigDecimal amount){
         if(Business.verifyTransfer(fromAccount, toAccount, amount)){
             UserRepository.executeTransfer(fromAccount,toAccount,amount);
+
+            //Adding a helper method here to keep the in-memory balance updated, keeping it in Business and downstream 
+            //as the user does not interact with this directly and it mostly works under-the-hood
+            UserRepository.executeBalanceUpdate(API.currUser.getUsername());
+
             return true;
         }
         else{

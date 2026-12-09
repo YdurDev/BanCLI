@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import com.portfolio.API;
 import com.portfolio.Business;
 import com.portfolio.Entities.User;
 
@@ -91,6 +92,25 @@ public class UserRepository {
             e.printStackTrace();
         }
         return new User();
+    }
+
+    //-------------------------Get Current Balance
+    //-----Takes a username and returns a User.
+    public static void executeBalanceUpdate(String username){
+        //-------Setup query-string
+        String sql = "SELECT balance FROM users WHERE username = (?)";
+        //Setup Connection and prepared statement  in try-with-resources since both could throw SQLException
+        try(Connection conn = ConnectionFactory.getAutoCommitConnection();
+            //-------Plug SQL into prepared statement
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+                //-----------Set parameters  for the prepared statement as per usual
+            stmt.setString(1, username);
+            //-------Grab the executed query inside a ResultSet and extract the username and password from it
+            ResultSet rs = stmt.executeQuery();
+            API.currUser.setBalance(rs.getBigDecimal(1));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     //-----------------------Deposit

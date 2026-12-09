@@ -28,9 +28,7 @@
     ###- Deposit [Complete]
     ###- Withdraw [Complete]
     ###- Transfer [Complete]
-    ###- Get Balance
-        #- Right now the in-memory balance is stale when first creating  a user,after deposit and when withdrawing, to fix this i want to add a 
-        helper method to Business layer-downward to keep the balance updated before withdraws, and after updates
+    ###- Get Balance [Complete]
     ###- Multiple Accounts
         #- Add Accounts Entity
         #-
