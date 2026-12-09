@@ -30,8 +30,9 @@
     ###- Transfer [Complete]
     ###- Get Balance [Complete]
     ###- Multiple Accounts
-        #- Add Accounts Entity
-        #-
+        #- Add Accounts Entity [Complete]
+        #- Create method to grab list of accounts from DB 
+        #- Refactor Deposit/Withdraw/Transfer Logic to accommodate for new Account entity
 
 
     

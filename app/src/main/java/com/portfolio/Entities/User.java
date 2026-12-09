@@ -1,18 +1,17 @@
 package com.portfolio.Entities;
  
-import java.math.BigDecimal;
+import java.util.List;
 
 public class User {
     String username;
     String password;
-    BigDecimal balance;
+    List<Integer> accounts;
 
     public User() {}
 
-    public User(String username, String password, BigDecimal balance) {
+    public User(String username, String password) {
         this.username = username;
         this.password = password;
-        this.balance = balance;
     }
 
     public String getUsername() {
@@ -31,13 +30,15 @@ public class User {
         this.password = password;
     }
 
-    public BigDecimal getBalance() {
-        return balance;
+    public List<Integer> getAccounts() {
+        return accounts;
     }
 
-    public void setBalance(BigDecimal balance) {
-        this.balance = balance;
+    public void setAccounts(List<Integer> accounts) {
+        this.accounts = accounts;
     }
+
+    
 
     
 

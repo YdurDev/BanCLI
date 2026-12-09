@@ -24,12 +24,12 @@ public class DatabaseInitializer {
     //------------------------------Accounts Table
     public void createAccountTable() {
         String sql = "CREATE TABLE IF NOT EXISTS accounts (" +
-                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "username VARCHAR(255) NOT NULL, " +
+                "id INTEGER PRIMARY KEY AUTO INCREMENT, " +
+                "user_name VARCHAR(255) NOT NULL, " +
                 "account_type VARCHAR(255) NOT NULL, " +
-                "balance DECIMAL(10, 2) DEFAULT 0.00, " +
+                "balance BigDecimal(10, 2) DEFAULT 0.00, " +
                 "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
-                "FOREIGN KEY (username) REFERENCES users(id)" +
+                "FOREIGN KEY (user_name) REFERENCES users(username)" +
                 ");";
 
         try (Connection conn = ConnectionFactory.getAutoCommitConnection();

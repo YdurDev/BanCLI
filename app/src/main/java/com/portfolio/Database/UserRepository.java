@@ -5,10 +5,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.*;
 
 import com.portfolio.API;
 import com.portfolio.Business;
-import com.portfolio.Entities.User;
+import com.portfolio.Entities.*;
 
 public class UserRepository {
 
@@ -74,25 +75,45 @@ public class UserRepository {
     }
 
     //-------------------------Get Current User
-    //-----Takes a username and returns a User.
+    //-----Takes a username and returns a User from the DB.
     public static User getUser(String username){
         //-------Setup query-string
-        String sql = "SELECT username, password, balance FROM users WHERE username = (?)";
-        //Setup Connection and prepared statement  in try-with-resources since both could throw SQLException
-        try(Connection conn = ConnectionFactory.getAutoCommitConnection();
-            //-------Plug SQL into prepared statement
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
-                //-----------Set parameters  for the prepared statement as per usual
-            stmt.setString(1, username);
-            //-------Grab the executed query inside a ResultSet and extract the username and password from it
-            ResultSet rs = stmt.executeQuery();
-            User returnUser = new User(rs.getString(1), rs.getString(2), rs.getBigDecimal(3));
-            return returnUser;
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return new User();
+        String sql = "SELECT username, password, FROM users WHERE username = (?)";
+        String sql2 = "SELECT id from accounts WHERE user_name = (?)";
+
+        //Setup Connection and prepared statements  in try-with-resources since each could throw an SQLException
+        try(
+            Connection conn = ConnectionFactory.getAutoCommitConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            PreparedStatement stmt2 = conn.prepareStatement(sql2)
+            ){
+
+                //-----------Set parameters for the prepared statement
+                stmt.setString(1, username);
+                //-------Grab the executed query inside a ResultSet and extract the username and password from it
+                ResultSet rs = stmt.executeQuery();
+                User returnUser = new User(rs.getString(1), rs.getString(2));
+
+
+                //-----------Set parameters for the prepared statement
+                stmt2.setString(1, username);
+                //-------Grab the executed query inside a ResultSet and extract the accounts
+                ResultSet rs2 = stmt2.executeQuery();
+                List<Integer> returnAccounts = null;
+                while(rs2.next()){
+                    returnAccounts.add((int)rs2.getInt(1));
+                }
+
+                returnUser.setAccounts(returnAccounts);
+                System.out.println(returnAccounts);
+                return returnUser;
+            
+            } catch (Exception e) {
+                e.printStackTrace();
+                }
+        return new User();            
     }
+
 
     //-------------------------Get Current Balance
     //-----Takes a username and returns a User.
